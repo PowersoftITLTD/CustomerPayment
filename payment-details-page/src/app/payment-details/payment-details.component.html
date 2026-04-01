@@ -1,0 +1,235 @@
+<div *ngIf="loading && !apiFailed && !userProceeded"
+    class="userMessage text-center d-flex flex-column align-items-center"
+    style="position: absolute; top: 45%; left: 35%;">
+    <div class="spinner-border text-primary" role="status"></div>
+    <div style="color: grey;">
+        {{ helperText }}
+    </div>
+</div>
+
+<div *ngIf="apiFailed" class="userMessage text-center d-flex flex-column align-items-center"
+    style="position: absolute; top: 45%; left: 35%;">
+    <i class="bi bi-exclamation-triangle text-warning" style="font-size: 2rem;"></i>
+    <div style="color: grey;">
+        {{ helperText }}
+    </div>
+</div>
+
+<div *ngIf="userProceeded" class="userMessage text-center d-flex flex-column align-items-center"
+    style="position: absolute; top: 45%; left: 35%;">
+    <i class="bi bi-credit-card text-success" style="font-size: 2rem;"></i>
+    <div style="color: grey;">
+        {{ helperText }}
+    </div>
+</div>
+
+
+<div class="container" *ngIf="!loading && !apiFailed">
+    <div class="card p-2 shadow-lg custom-card mt-2">
+        <form *ngIf="paymentForm" [formGroup]="paymentForm" class="border-address border-dark rounded p-3 mb-1" id="paymentForm">
+            <div class="row">
+                <!-- Customer Details Section (Left) -->
+                <div class="col-md-5">
+                    <h5 class="fw-bold" id="customerHeader">CUSTOMER DETAILS</h5>
+                    <div class="border border-dark rounded p-3" id="customerSection">
+                        <div class="col-md-12 d-flex align-items-center" id="keyValue">
+                            <label class="form-label" id="label">Project :</label>
+                            <p class="form-control-plaintext">{{ customerData.project }}</p>
+                        </div>
+                        <div class="col-md-12 d-flex align-items-center" id="keyValue">
+                            <label class="form-label" id="label">Unit :</label>
+                            <p class="form-control-plaintext">{{ customerData.unit }}</p>
+                        </div>
+                        <div class="col-md-12 d-flex align-items-center" id="keyValue">
+                            <label class="form-label" id="label">Full Name:</label>
+                            <p class="form-control-plaintext">{{ customerData.fullName }}</p>
+                        </div>
+                        <div class="col-md-12 d-flex align-items-center" id="keyValue">
+                            <label class="form-label" id="label">Email :</label>
+                            <p class="form-control-plaintext">{{ customerData.email }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Details Section (Right) -->
+                <div class="col-md-7">
+                    <h5 class="fw-bold mb-1">PAYMENT DETAILS</h5>
+
+                    <!-- Demand Letter and Date (Outside Borders) -->
+                    <div class="row">
+                        <div class="col-md-8 d-flex align-items-center" id="keyValue">
+                            <label class="form-label w-100">Demand Letter No:</label>
+                            <p class="form-control-plaintext" id="payValue">{{ paymentData.demandLetterNo }} ({{
+                                paymentData.date }})</p>
+                        </div>
+                        <!-- <div class="col-md-4 d-flex align-items-center" id="keyValue">
+                            <label class="form-label w-50">Date:</label>
+                            <p class="form-control-plaintext" id="payValue">{{ paymentData.date }}</p>
+                        </div> -->
+                    </div>
+
+                    <!-- Invoice Section 
+                    <div class="border border-dark rounded p-2 mb-1">
+                        <h6 class="fw-bold">Invoice Details</h6>
+                        <div class="row">
+                            <div class="col-md-4" id="keyValue">
+                                <label class="form-label">Demand Amt:</label>
+                                <p class="form-control-plaintext" id="payValue">{{ this.formatAmount(paymentData.lineAmount) }}</p>
+                            </div>
+                            <div class="col-md-4" id="keyValue">
+                                <label class="form-label">Tax Amt:</label>
+                                <p class="form-control-plaintext" id="payValue">{{ this.formatAmount(paymentData.taxAmount) }}</p>
+                            </div>
+                            <div class="col-md-4" id="keyValue">
+                                <label class="form-label">Invoice Amt:</label>
+                                <p class="form-control-plaintext" id="payValue">{{ paymentForm.value.invoiceAmount }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+-->
+                    <!-- Paid Section 
+                    <div class="border border-dark rounded p-2 mb-1">
+                        <h6 class="fw-bold">Paid Details</h6>
+                        <div class="row">
+                            <div class="col-md-4" id="keyValue">
+                                <label class="form-label">Paid Demand :</label>
+                                <p class="form-control-plaintext" id="payValue">{{ this.formatAmount(paymentData.paidLineAmount) }}</p>
+                            </div>
+                            <div class="col-md-4" id="keyValue">
+                                <label class="form-label">Paid Tax :</label>
+                                <p class="form-control-plaintext" id="payValue">{{ this.formatAmount(paymentData.paidTaxAmount) }}</p>
+                            </div>
+                            <div class="col-md-4" id="keyValue">
+                                <label class="form-label">Total Paid :</label>
+                                <p class="form-control-plaintext" id="payValue">{{ this.formatAmount(paymentForm.value.totalPaidAmount) }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+-->
+                    <div class="border border-dark rounded p-2 mb-1">
+                        <h6 class="fw-bold">Payable </h6>
+                        <div class="row">
+                            <!--<div class="col-md-4" id="keyValue">
+                                <label class="form-label">Outstanding:</label>
+                                <p class="form-control-plaintext" id="payValue">{{ maxTotalPayable }}</p>
+                            </div>
+                             <div class="col-md-4" id="keyValue">
+                                <label class="form-label">Min. Payable:</label>
+                                <p class="form-control-plaintext" id="payValue">{{ paymentForm.value.minPayable }}</p>
+                            </div> -->
+                            <div class="col-md-4" id="keyValue">
+                                <label class="form-label" id="payableLabel"> Unit :</label>
+                                <p class="form-control-plaintext" id="payValue">{{
+                                    this.formatAmount(paymentData.payableLineAmount) }}</p>
+                            </div>
+                            <div class="col-md-4" id="keyValue">
+                                <label class="form-label" id="payableLabel"> Tax :</label>
+                                <p class="form-control-plaintext" id="payValue">{{
+                                    this.formatAmount(paymentData.payableTaxAmount) }}</p>
+                            </div>
+                            <div class="col-md-4" id="keyValue">
+                                <label class="form-label" id="payableLabel"> Total :</label>
+                                <p class="form-control-plaintext" id="payValue">
+                                    {{ this.formatAmount(maxTotalPayable) }} </p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Total Payable Section -->
+                    <div class="border border-dark rounded p-2 mb-1">
+                        <h6 class="fw-bold">
+                            <div class="col-md-12 d-flex justify-content-end align-items-center">
+                                <label class="form-label mb-0 me-1" style="color: black;">Amount to Pay:</label>
+                                <div class="total">
+                                    <div class="input-container">
+                                        <div style="display: flex; flex-direction: column;">
+                                            <input type="text" class="form-control text-end"
+                                                formControlName="totalPayable" placeholder="0.00"
+                                                (input)="validateAndDistribute()" (keypress)="onlyAllowNumbers($event)"
+                                                [ngClass]="{'error': validationMessage}">
+
+                                            <span class="errorMsg" *ngIf="validationMessage">*{{
+                                                validationMessage}}</span>
+                                        </div>
+                                        <!-- Custom Error Icon -->
+                                        <!-- <span *ngIf="validationMessage" class="error-icon"
+                                            (mouseenter)="showTooltip = true" (mouseleave)="showTooltip = false">
+                                            !
+                                            <span class="custom-tooltip" *ngIf="showTooltip">{{ validationMessage
+                                                }}</span>
+                                        </span> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </h6>
+                        <div class="row">
+                            <!--<div class="col-md-4" id="keyValue">
+                                <label class="form-label">Outstanding:</label>
+                                <p class="form-control-plaintext" id="payValue">{{ maxTotalPayable }}</p>
+                            </div>
+                             <div class="col-md-4" id="keyValue">
+                                <label class="form-label">Min. Payable:</label>
+                                <p class="form-control-plaintext" id="payValue">{{ paymentForm.value.minPayable }}</p>
+                            </div> -->
+                            <div class="col-md-6" id="keyValue">
+                                <label class="form-label" id="payableLabel">To be Credited in Unit :</label>
+                                <p class="form-control-plaintext" id="payValue">{{
+                                    this.formatAmount(paymentForm.value.totalPayableLineAmount) }}</p>
+                            </div>
+                            <div class="col-md-6" id="keyValue">
+                                <label class="form-label" id="payableLabel">To be Credited in Tax :</label>
+                                <p class="form-control-plaintext" id="payValue">{{
+                                    this.formatAmount(paymentForm.value.totalPayableTaxAmount) }}</p>
+                            </div>
+
+                        </div>
+                    </div>
+                    <p class="warningMsg text-center mb-0" style="font-size: small;font-weight: 100; color: #d45930;">
+                        💡: TDS should be paid separately on the government portal.
+                    </p>
+                </div>
+
+            </div>
+            <!-- Proceed to Pay Button -->
+            <div class="text-end mt-3">
+                <button class="btn btn-primary w-50 custom-btn" (click)="onSubmit()"
+                    [disabled]="validationMessage || isTotalPayableZero || userProceeded">
+                    Proceed To Pay
+                </button>
+            </div>
+
+            <!-- Modal -->
+            <div *ngIf="isModalOpen" class="modal-backdrop">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            <span class="checkmark-icon">&#10003;</span>
+                            Confirm Payment
+                        </h5>
+                        <!-- <button class="close" (click)="closeModal()">&times;</button> -->
+                    </div>
+                    <div class="modal-body">
+                        <p class="confirmationMsg">
+                            You’re about to pay: <span class="amount">₹{{paymentForm.value.totalPayable}}</span>
+                        </p>
+                        <p class="info-text">
+                            A payment link for remaining amount or remainder will be sent to you.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn cancel-btn" (click)="closeModal()">Cancel</button>
+                        <button class="btn pay-btn" (click)="newPaymentSession()">Pay
+                            ₹{{paymentForm.value.totalPayable}}</button>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+        <p class="warningMsg text-center mb-0" style="font-size: small;font-weight: 100; color: #d97706;">
+            💡: Avoid refreshing or reloading this page to prevent possible data loss.
+        </p>
+    </div>
+</div>
